@@ -1,11 +1,11 @@
 
-const CACHE = 'djalka-v6-animated-pins';
+const CACHE = 'djalka-v8-animated-pins';
 
 const FILES = [
   './catalog.html',
   './admin.webmanifest',
   './config.js',
-  './app.js',
+  './app-icons-v8.js',
   './icon.svg',
   './index.webmanifest',
   './admin-512.png',
