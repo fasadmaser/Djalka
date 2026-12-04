@@ -1,1 +1,47 @@
-body{background:#f5f7f4}header{background:linear-gradient(120deg,#103c2d,#22734e);padding:16px;box-shadow:0 3px 14px #143d2420}header #account{order:-1;background:#ffffff20;color:white!important;border:1px solid #ffffff50;font-size:23px;padding:7px 13px}header>div{flex:1;margin-left:10px}header strong{letter-spacing:.3px}main{max-width:680px}#search{background:#fff;border:1px solid #dfe7df;padding:14px;margin:8px 0 14px}.market-intro h1{margin-bottom:3px}.market-intro{margin:8px 0}.market-banner{position:relative;overflow:hidden;border-radius:20px;aspect-ratio:2/1;background-size:cover;background-position:center;color:#fff;display:flex;align-items:center}.default-banner{background:linear-gradient(120deg,#123f2c,#45956d);padding:22px;display:block;align-content:center}.market-banner b{font-size:clamp(20px,5vw,32px);line-height:1.15;display:block}.banner-hit{width:100%;height:100%;padding:22px 40px;display:flex;flex-direction:column;justify-content:center;cursor:pointer}.banner-hit p{margin:6px 0}.banner-cta{align-self:flex-start;background:#237849;color:white;padding:7px 14px;border-radius:9px}.banner-prev,.banner-next{position:absolute;top:50%;transform:translateY(-50%);padding:4px 10px;background:#0006;color:white;border:0}.banner-prev{left:5px}.banner-next{right:5px}.banner-dots{display:flex;justify-content:center;gap:6px;margin:10px}.banner-dots button{padding:0;width:8px;height:8px;border:0;background:#c9d4ca;border-radius:50%}.banner-dots .current{background:#20754b;width:18px;border-radius:6px}.section-title{font-size:19px;margin:18px 0 10px}.market-cats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin}.market-cats button{flex:0 0 84px;padding:8px 4px;font-size:12px;border:1px solid #e1e9e1;display:grid;justify-items:center;gap:5px;align-content:start;overflow-wrap:anywhere}.market-cats button span{font-size:26px;height:34px}.market-cats img{width:36px;height:34px;object-fit:cover;border-radius:8px}.market-cats .selected{background:#e2f1e7;border-color:#31865b}.market-shop{position:relative;min-width:0;background:white;overflow:hidden;border:1px solid #e2e8e1;border-radius:17px;box-shadow:0 2px 6px #193b3008}.market-shop-main{width:100%;height:100%;border:0;padding:0;text-align:left;background:white;display:block}.market-shop-main img,.shop-placeholder{width:100%;aspect-ratio:1.6;object-fit:cover;display:grid;place-items:center;background:#e6efe7;font-size:44px}.shop-info{padding:12px;min-height:77px}.shop-info h3{margin:0 0 5px;overflow-wrap:anywhere}.shop-info small{display:block;overflow-wrap:anywhere}.shop-heart{position:absolute;top:7px;right:7px;border:0;border-radius:50%;background:#fffffff2;width:35px;height:35px;padding:0;font-size:22px;color:#176748}.market-favs .market-shop{margin:8px 0}.menu-v2{display:grid;gap:6px;margin-bottom:12px}.menu-v2 button{display:flex;justify-content:space-between;text-align:left;border:0;background:#f1f6f1}.map-full .mapwrap{position:fixed;inset:0;z-index:10;margin:0;border:0;border-radius:0}.map-full #map{height:100dvh;width:100vw}.map-full .tools{top:max(10px,env(safe-area-inset-top));right:10px}.map-full header,.map-full nav{visibility:hidden}.map-full #map-full-btn{background:#174d3b;color:white}.map-full{overflow:hidden}.hero .thumb{width:100%;max-height:230px;object-fit:cover;border-radius:13px}dialog button{margin:3px}nav button{flex:1;min-width:0}nav button.active{color:#176748}
+body{background:#f5f7f4}
+header{background:linear-gradient(120deg,#103c2d,#22734e);padding:16px;box-shadow:0 3px 14px #143d2420}
+header #account{order:-1;background:#ffffff20;color:white!important;border:1px solid #ffffff50;font-size:23px;padding:7px 13px}
+header>div{flex:1;margin-left:10px}
+header strong{letter-spacing:.3px}
+main{max-width:680px}
+#search{background:#fff;border:1px solid #dfe7df;padding:14px;margin:8px 0 14px}
+.market-intro h1{margin-bottom:3px}
+.market-intro{margin:8px 0}
+.market-banner{position:relative;overflow:hidden;border-radius:20px;aspect-ratio:2/1;background-size:cover;background-position:center;color:#fff;display:flex;align-items:center}
+.default-banner{background:linear-gradient(120deg,#123f2c,#45956d);padding:22px;display:block;align-content:center}
+.market-banner b{font-size:clamp(20px,5vw,32px);line-height:1.15;display:block}
+.banner-hit{width:100%;height:100%;padding:22px 40px;display:flex;flex-direction:column;justify-content:center;cursor:pointer}
+.banner-hit p{margin:6px 0}
+.banner-cta{align-self:flex-start;background:#237849;color:white;padding:7px 14px;border-radius:9px}
+.banner-prev,.banner-next{position:absolute;top:50%;transform:translateY(-50%);padding:4px 10px;background:#0006;color:white;border:0}
+.banner-prev{left:5px}
+.banner-next{right:5px}
+.banner-dots{display:flex;justify-content:center;gap:6px;margin:10px}
+.banner-dots button{padding:0;width:8px;height:8px;border:0;background:#c9d4ca;border-radius:50%}
+.banner-dots .current{background:#20754b;width:18px;border-radius:6px}
+.section-title{font-size:19px;margin:18px 0 10px}
+.market-cats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:thin}
+.market-cats button{flex:0 0 84px;padding:8px 4px;font-size:12px;border:1px solid #e1e9e1;display:grid;justify-items:center;gap:5px;align-content:start;overflow-wrap:anywhere}
+.market-cats button span{font-size:26px;height:34px}
+.market-cats img{width:36px;height:34px;object-fit:cover;border-radius:8px}
+.market-cats .selected{background:#e2f1e7;border-color:#31865b}
+.market-shop{position:relative;min-width:0;background:white;overflow:hidden;border:1px solid #e2e8e1;border-radius:17px;box-shadow:0 2px 6px #193b3008}
+.market-shop-main{width:100%;height:100%;border:0;padding:0;text-align:left;background:white;display:block}
+.market-shop-main img,.shop-placeholder{width:100%;aspect-ratio:1.6;object-fit:cover;display:grid;place-items:center;background:#e6efe7;font-size:44px}
+.shop-info{padding:12px;min-height:77px}
+.shop-info h3{margin:0 0 5px;overflow-wrap:anywhere}
+.shop-info small{display:block;overflow-wrap:anywhere}
+.shop-heart{position:absolute;top:7px;right:7px;border:0;border-radius:50%;background:#fffffff2;width:35px;height:35px;padding:0;font-size:22px;color:#176748}
+.market-favs .market-shop{margin:8px 0}
+.menu-v2{display:grid;gap:6px;margin-bottom:12px}
+.menu-v2 button{display:flex;justify-content:space-between;text-align:left;border:0;background:#f1f6f1}
+.map-full .mapwrap{position:fixed;inset:0;z-index:10;margin:0;border:0;border-radius:0}
+.map-full #map{height:100dvh;width:100vw}
+.map-full .tools{top:max(10px,env(safe-area-inset-top));right:10px}
+.map-full header,.map-full nav{visibility:hidden}
+.map-full #map-full-btn{background:#174d3b;color:white}
+.map-full{overflow:hidden}
+.hero .thumb{width:100%;max-height:230px;object-fit:cover;border-radius:13px}
+dialog button{margin:3px}
+nav button{flex:1;min-width:0}
+nav button.active{color:#176748}
