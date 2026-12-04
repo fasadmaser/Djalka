@@ -1,4 +1,34 @@
-const CACHE='djalka-v11';
-self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
-self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('djalka-v')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
-self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||!u.pathname.startsWith(new URL('./',location.href).pathname))return;e.respondWith((async()=>{const c=await caches.open(CACHE);try{const r=await fetch(e.request,{cache:'no-store'});if(r.ok)await c.put(e.request,r.clone());return r}catch{return await c.match(e.request)||new Response('Offline',{status:503})}})())});
+const CACHE = 'djalka-v12';
+
+self.addEventListener('install', e => {
+  e.waitUntil(self.skipWaiting());
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys().then(keys =>
+      Promise.all(keys.filter(k =>
+        k.startsWith('djalka-') && k !== CACHE
+      ).map(k => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET' ||
+      new URL(e.request.url).origin !== self.location.origin) return;
+
+  e.respondWith(
+    fetch(e.request).then(response => {
+      if (response.ok) {
+        const copy = response.clone();
+        caches.open(CACHE).then(c =>
+          c.put(e.request, copy)
+        );
+      }
+      return response;
+    }).catch(() => caches.match(e.request).then(
+      r => r || Response.error()
+    ))
+  );
+});
