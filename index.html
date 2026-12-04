@@ -53,6 +53,8 @@ a{color:#176748}
 .thumb{max-width:100%;max-height:130px}
 #status{font-size:12px}
 [hidden]{display:none!important}
+
+.pin-motion{transform-box:fill-box;transform-origin:center;animation-iteration-count:infinite;animation-timing-function:ease-in-out}.pin-wave{animation-name:pinWave}.pin-spin{animation-name:pinSpin;animation-timing-function:linear}.pin-bounce{animation-name:pinBounce}.pin-pulse{animation-name:pinPulse}@keyframes pinWave{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}@keyframes pinSpin{to{transform:rotate(360deg)}}@keyframes pinBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-28%)}}@keyframes pinPulse{0%,100%{transform:scale(.85)}50%{transform:scale(1.15)}}@media(prefers-reduced-motion:reduce){.pin-motion{animation:none!important}}
 </style>
 </head>
 <body>

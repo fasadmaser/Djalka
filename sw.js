@@ -1,5 +1,5 @@
 
-const CACHE = 'djalka-v5-search-fixed';
+const CACHE = 'djalka-v6-animated-pins';
 
 const FILES = [
   './catalog.html',
