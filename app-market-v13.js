@@ -251,15 +251,12 @@ function orbitOpenProduct(p){if(!p||dlg.open)return;const token='orbit-'+Date.no
 function orbitPhone(raw){let n=String(raw||'').split(/[,;\/\n]/)[0].replace(/[^\d+]/g,'');if(/^8\d{10}$/.test(n))n='+7'+n.slice(1);else if(/^7\d{10}$/.test(n))n='+'+n;else if(/^9\d{9}$/.test(n))n='+7'+n;return /^\+?\d{7,15}$/.test(n)?n:''}
 function installStoreOrbit(){
  if(!buyer||role!=='buyer'||page!=='business')return;
- const b=businesses().find(x=>x.id===selected),grid=main.querySelector(':scope > .grid');if(!b||!grid)return;
- const list=products(b).filter(p=>productCategory==='Все'||p.category===productCategory);
- const cats=grid.previousElementSibling;if(cats?.classList.contains('row'))cats.classList.add('djalka-orbit-cats');
- const call=main.querySelector('.hero a[href^="tel:"]'),phone=orbitPhone(b.phone);if(call&&phone){call.href='tel:'+phone;call.textContent=b.phone}
- if(observer)observer.disconnect();
- const more=grid.nextElementSibling;if(more?.querySelector('button[onclick="pageLimit+=30;render()"]'))more.remove();
- const panel=document.createElement('section');panel.className='djalka-orbit';const stage=document.createElement('div');stage.className='djalka-orbit-stage';stage.setAttribute('aria-label','Витрина товаров. Листайте влево или вправо');const info=document.createElement('div');info.className='djalka-orbit-info';info.setAttribute('aria-live','polite');panel.append(stage,info);grid.replaceWith(panel);
- if(!list.length){stage.hidden=true;info.textContent='В этой категории пока нет товаров';return}
- const key=JSON.stringify([b.id,productCategory]);let pos=Math.max(0,list.findIndex(p=>p.id===orbitSelections.get(key))),drag=null,anim=false;
+ const b=businesses().find(x=>x.id===selected),hero=main.querySelector('.hero');if(!b||!hero)return;
+ const list=products(b).slice();if(!list.length)return;
+ if(b.ad_product_id){const i=list.findIndex(p=>p.id===b.ad_product_id);if(i>0)list.unshift(...list.splice(i,1))}
+ const cover=hero.firstElementChild;if(!cover||!cover.matches('img.thumb,i'))return;
+ const panel=document.createElement('section');panel.className='djalka-orbit';const stage=document.createElement('div');stage.className='djalka-orbit-stage';stage.setAttribute('aria-label','Витрина товаров. Листайте влево или вправо');const info=document.createElement('div');info.className='djalka-orbit-info';info.setAttribute('aria-live','polite');panel.append(stage,info);cover.replaceWith(panel);
+ const key=JSON.stringify([b.id,'hero']);let pos=Math.max(0,list.findIndex(p=>p.id===orbitSelections.get(key))),drag=null,anim=false;
  function remember(){orbitSelections.set(key,list[pos].id)}
  function transform(offset){const w=stage.clientWidth||320;for(const btn of stage.children){const t=Number(btn.dataset.d)+offset,a=Math.min(1,Math.abs(t));btn.style.transform='translate(-50%,-50%) translateX('+t*w*.33+'px) rotateY('+(-t*36)+'deg) scale('+(1-a*.36)+')';btn.style.opacity=Math.abs(t)>=1.85?'0':String(Math.max(0,1-Math.abs(t)*.43));btn.style.zIndex=String(100-Math.round(Math.abs(t)*40));btn.style.pointerEvents=Math.abs(t)>1.45?'none':'auto'}}
  function updateInfo(){const p=list[pos],h=document.createElement('h3'),price=document.createElement('strong'),meta=document.createElement('small');h.textContent=p.name;price.textContent=money(p.price)+' / '+(p.unit||'шт.');meta.textContent=[article(p)?'№ '+article(p):'',p.available?'В наличии':'Нет в наличии',(pos+1)+' / '+list.length].filter(Boolean).join(' · ');info.replaceChildren(h,price,meta)}
