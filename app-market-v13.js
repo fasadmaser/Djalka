@@ -218,6 +218,64 @@ let z=Math.max(12,Math.min(19,Math.round(Math.log2(geoScale*Math.max(svg.clientW
 let x0=Math.floor(ox+box[0]/step),x1=Math.floor(ox+(box[0]+box[2])/step),y0=Math.floor(oy+box[1]/step),y1=Math.floor(oy+(box[1]+box[3])/step);let key=[mode,z,x0,x1,y0,y1].join(':');if(tiles.dataset.key===key)return;tiles.dataset.key=key;tiles.replaceChildren();for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){if(x<0||y<0||x>=n||y>=n)continue;let url=mode==='satellite'?`https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`:`https://tile.openstreetmap.org/${z}/${x}/${y}.png`;let im=el('image',{x:(x-ox)*step,y:(y-oy)*step,width:step+.05,height:step+.05,href:url},tiles);im.addEventListener('error',()=>{if(im.isConnected){layer.style.display='';im.remove();}});}}
 const geoOldView=view;view=function(){geoOldView();geoTiles()};
 const geoOldRender=render;render=function(){geoOldRender();if(page!=='map'||!$('map'))return;let w=document.querySelector('.mapwrap');let d=document.createElement('div');d.className='geo-switch';for(let [k,label] of [['street','Карта'],['satellite','Спутник'],['offline','Офлайн']]){let b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(geoMode===k));b.onclick=()=>{geoMode=k;write('djalka-map-mode',k);for(let c of d.children)c.setAttribute('aria-pressed',String(c===b));geoTiles();credit.textContent=k==='satellite'?'© Esri, Maxar, Earthstar Geographics, GIS community':'© OpenStreetMap contributors';};d.append(b)}w.append(d);let credit=document.createElement('a');credit.className='geo-credit';credit.href='https://www.openstreetmap.org/copyright';credit.target='_blank';credit.rel='noopener';credit.textContent=geoMode==='satellite'?'© Esri, Maxar, Earthstar Geographics, GIS community':'© OpenStreetMap contributors';w.append(credit);};
+
+/* Buyer storefront only: 3D product carousel. Existing data, orders and navigation remain unchanged. */
+const orbitSelections=new Map();
+const orbitStyle=document.createElement('style');
+orbitStyle.textContent=`
+.djalka-orbit{margin:12px 0 18px;padding:12px 10px 18px;border-radius:20px;background:radial-gradient(ellipse at 50% 43%,#344e64,#101d2c 80%);color:white;overflow:hidden}
+.djalka-orbit-stage{position:relative;height:clamp(230px,68vw,390px);perspective:700px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.djalka-orbit-stage .orbit-item{position:absolute;left:50%;top:50%;width:48%;height:90%;padding:0;border:0;background:transparent;display:grid;place-items:center;transform-origin:center;will-change:transform,opacity}
+.djalka-orbit-stage .orbit-item img{width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 10px 12px #0005)}
+.djalka-orbit-stage .orbit-item span{font-size:clamp(56px,20vw,110px);pointer-events:none}
+.djalka-orbit-info{text-align:center;overflow-wrap:anywhere;min-height:100px}
+.djalka-orbit-info h3{font-size:22px;margin:0 0 8px}
+.djalka-orbit-info strong{display:block;color:#6be5ba;font-size:26px;margin:4px 0}
+.djalka-orbit-info small{color:#c6d6e0;font-size:13px}
+.djalka-orbit-cats{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:8px;padding:4px 0 6px}
+.djalka-orbit-cats button{white-space:nowrap;flex:0 0 auto!important}
+#dialog[data-orbit-product] button[onclick="closeDialog()"]{display:none!important}
+#dialog[data-orbit-product]{background:#182b3c;color:white}
+#dialog[data-orbit-product] small,#dialog[data-orbit-product] .muted{color:#c6d6e0}
+#dialog[data-orbit-product] .card{background:#23374a;color:white;border-color:#496176}
+#dialog[data-orbit-product] button{background:#23374a;color:white;border-color:#496176}
+#dialog[data-orbit-product] button.primary{background:#6be5ba;color:#10362a}
+`;
+document.head.append(orbitStyle);
+let orbitHistoryToken=null,orbitSerial=0;
+function closeOrbitFromHistory(){if(!orbitHistoryToken)return;orbitHistoryToken=null;delete dlg.dataset.orbitProduct;productDialogId='';if(dlg.open)dlg.close()}
+window.addEventListener('popstate',()=>{if(orbitHistoryToken&&history.state?.djalkaOrbit!==orbitHistoryToken)closeOrbitFromHistory()});
+dlg.addEventListener('close',()=>{if(dlg.open||!orbitHistoryToken)return;const token=orbitHistoryToken;orbitHistoryToken=null;delete dlg.dataset.orbitProduct;productDialogId='';if(history.state?.djalkaOrbit===token)history.back()});
+dlg.addEventListener('click',e=>{if(!orbitHistoryToken||e.target!==dlg)return;const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close()});
+function orbitOpenProduct(p){if(!p||dlg.open)return;const token='orbit-'+Date.now()+'-'+(++orbitSerial);try{history.pushState({...history.state,djalkaOrbit:token},'',location.href);orbitHistoryToken=token;dlg.dataset.orbitProduct='1'}catch{}return openProduct(p.id)}
+function orbitPhone(raw){let n=String(raw||'').split(/[,;\/\n]/)[0].replace(/[^\d+]/g,'');if(/^8\d{10}$/.test(n))n='+7'+n.slice(1);else if(/^7\d{10}$/.test(n))n='+'+n;else if(/^9\d{9}$/.test(n))n='+7'+n;return /^\+?\d{7,15}$/.test(n)?n:''}
+function installStoreOrbit(){
+ if(!buyer||role!=='buyer'||page!=='business')return;
+ const b=businesses().find(x=>x.id===selected),grid=main.querySelector(':scope > .grid');if(!b||!grid)return;
+ const list=products(b).filter(p=>productCategory==='Все'||p.category===productCategory);
+ const cats=grid.previousElementSibling;if(cats?.classList.contains('row'))cats.classList.add('djalka-orbit-cats');
+ const call=main.querySelector('.hero a[href^="tel:"]'),phone=orbitPhone(b.phone);if(call&&phone){call.href='tel:'+phone;call.textContent=b.phone}
+ if(observer)observer.disconnect();
+ const more=grid.nextElementSibling;if(more?.querySelector('button[onclick="pageLimit+=30;render()"]'))more.remove();
+ const panel=document.createElement('section');panel.className='djalka-orbit';const stage=document.createElement('div');stage.className='djalka-orbit-stage';stage.setAttribute('aria-label','Витрина товаров. Листайте влево или вправо');const info=document.createElement('div');info.className='djalka-orbit-info';info.setAttribute('aria-live','polite');panel.append(stage,info);grid.replaceWith(panel);
+ if(!list.length){stage.hidden=true;info.textContent='В этой категории пока нет товаров';return}
+ const key=JSON.stringify([b.id,productCategory]);let pos=Math.max(0,list.findIndex(p=>p.id===orbitSelections.get(key))),drag=null,anim=false;
+ function remember(){orbitSelections.set(key,list[pos].id)}
+ function transform(offset){const w=stage.clientWidth||320;for(const btn of stage.children){const t=Number(btn.dataset.d)+offset,a=Math.min(1,Math.abs(t));btn.style.transform='translate(-50%,-50%) translateX('+t*w*.33+'px) rotateY('+(-t*36)+'deg) scale('+(1-a*.36)+')';btn.style.opacity=Math.abs(t)>=1.85?'0':String(Math.max(0,1-Math.abs(t)*.43));btn.style.zIndex=String(100-Math.round(Math.abs(t)*40));btn.style.pointerEvents=Math.abs(t)>1.45?'none':'auto'}}
+ function updateInfo(){const p=list[pos],h=document.createElement('h3'),price=document.createElement('strong'),meta=document.createElement('small');h.textContent=p.name;price.textContent=money(p.price)+' / '+(p.unit||'шт.');meta.textContent=[article(p)?'№ '+article(p):'',p.available?'В наличии':'Нет в наличии',(pos+1)+' / '+list.length].filter(Boolean).join(' · ');info.replaceChildren(h,price,meta)}
+ function paint(){if(!stage.isConnected)return;stage.replaceChildren();const n=list.length;for(const d of n===1?[0]:[-2,-1,0,1,2]){const i=(pos+d+n*2)%n,p=list[i],btn=document.createElement('button');btn.type='button';btn.className='orbit-item';btn.dataset.d=String(d);btn.dataset.i=String(i);btn.tabIndex=d===0?0:-1;btn.setAttribute('aria-label',p.name);btn.style.transition='none';const src=safePhoto(photoCache.get(p.id)||p.photo);if(src){const im=document.createElement('img');im.src=src;im.alt=p.name;im.draggable=false;btn.append(im)}else{const ph=document.createElement('span');ph.textContent=p.emoji||'📦';btn.append(ph);if(cfg&&Math.abs(d)<=2)fetchProductPhoto(p.id,ph)}stage.append(btn)}transform(0);remember();updateInfo()}
+ function step(dir){if(anim||list.length<2){paint();return}anim=true;pos=(pos+dir+list.length)%list.length;remember();updateInfo();for(const btn of stage.children)btn.style.transition='transform .24s ease-out,opacity .24s ease-out';transform(-dir);setTimeout(()=>{anim=false;paint()},260)}
+ stage.addEventListener('dragstart',e=>e.preventDefault());
+ stage.onpointerdown=e=>{if(anim||drag||e.button!==0||!e.isPrimary)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,i:e.target.closest('.orbit-item')?.dataset.i};try{stage.setPointerCapture(e.pointerId)}catch{}};
+ stage.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;transform(list.length>1?Math.max(-1.15,Math.min(1.15,(e.clientX-drag.x)/Math.max(1,stage.clientWidth*.33))):0)};
+ function finish(e,cancel=false){if(!drag||drag.id!==e.pointerId)return;const d=drag;drag=null;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!cancel&&Math.abs(dx)>=Math.max(25,stage.clientWidth*.075)&&Math.abs(dx)>Math.abs(dy)*.8&&list.length>1){step(dx<0?1:-1);return}paint();if(!cancel&&Math.abs(dx)<12&&Math.abs(dy)<12&&d.i!==undefined&&list[Number(d.i)]){pos=Number(d.i);paint();orbitOpenProduct(list[pos])}}
+ stage.onpointerup=e=>finish(e);stage.onpointercancel=e=>finish(e,true);stage.onlostpointercapture=e=>{if(drag&&drag.id===e.pointerId)finish(e,true)};
+ stage.onkeydown=e=>{if(anim)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}else if(e.key==='Enter'||e.key===' '){e.preventDefault();orbitOpenProduct(list[pos])}};
+ paint();
+}
+const renderBeforeStoreOrbit=render;
+render=function(){renderBeforeStoreOrbit();if(buyer&&role==='buyer'&&page==='business'){try{installStoreOrbit()}catch(e){console.warn('3D storefront:',e)}}};
+
 if(cfg)data=read(cacheKey(),{businesses:[],products:[]});render();if(cfg)refresh();window.addEventListener('online',()=>refresh());window.addEventListener('offline',()=>{online=false;render()});if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(console.warn);
 setInterval(()=>{if(!document.hidden&&!dlg.open&&buyer&&navigator.onLine)refresh()},120000);
 
