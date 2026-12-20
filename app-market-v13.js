@@ -223,15 +223,15 @@ const geoOldRender=render;render=function(){geoOldRender();if(page!=='map'||!$('
 const orbitSelections=new Map();
 const orbitStyle=document.createElement('style');
 orbitStyle.textContent=`
-.djalka-orbit{margin:12px 0 18px;padding:12px 10px 18px;border-radius:20px;background:radial-gradient(ellipse at 50% 43%,#344e64,#101d2c 80%);color:white;overflow:hidden}
-.djalka-orbit-stage{position:relative;height:clamp(230px,68vw,390px);perspective:700px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.djalka-orbit-stage .orbit-item{position:absolute;left:50%;top:50%;width:48%;height:90%;padding:0;border:0;background:transparent;display:grid;place-items:center;transform-origin:center;will-change:transform,opacity}
-.djalka-orbit-stage .orbit-item img{width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 10px 12px #0005)}
+.djalka-orbit{margin:12px 0 18px;padding:0 10px 8px;border-radius:20px;background:transparent;color:inherit;overflow:hidden}
+.djalka-orbit-stage{position:relative;aspect-ratio:2 / 1;height:auto;perspective:700px;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.djalka-orbit-stage .orbit-item{position:absolute;left:50%;top:50%;width:48%;height:auto;aspect-ratio:1 / 1;padding:0;border:0;background:transparent;display:grid;place-items:center;transform-origin:center;will-change:transform,opacity}
+.djalka-orbit-stage .orbit-item img{width:100%;height:100%;object-fit:contain;aspect-ratio:1 / 1;border-radius:12px;pointer-events:none;-webkit-user-drag:none}
 .djalka-orbit-stage .orbit-item span{font-size:clamp(56px,20vw,110px);pointer-events:none}
-.djalka-orbit-info{text-align:center;overflow-wrap:anywhere;min-height:100px}
+.djalka-orbit-info{text-align:center;overflow-wrap:anywhere;padding-top:4px}
 .djalka-orbit-info h3{font-size:22px;margin:0 0 8px}
-.djalka-orbit-info strong{display:block;color:#6be5ba;font-size:26px;margin:4px 0}
-.djalka-orbit-info small{color:#c6d6e0;font-size:13px}
+.djalka-orbit-info strong{display:block;color:#174d3b;font-size:26px;margin:4px 0}
+.djalka-orbit-info small{color:#68786d;font-size:13px}
 .djalka-orbit-cats{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:8px;padding:4px 0 6px}
 .djalka-orbit-cats button{white-space:nowrap;flex:0 0 auto!important}
 #dialog[data-orbit-product] button[onclick="closeDialog()"]{display:none!important}
