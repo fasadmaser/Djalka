@@ -279,7 +279,7 @@ go=function(p){if(storeBackToken&&page==='business'&&p!=='business'){const token
 const renderBeforeStoreOrbit=render;
 render=function(){renderBeforeStoreOrbit();if(buyer&&role==='buyer'&&page==='business'){try{installStoreOrbit()}catch(e){console.warn('3D storefront:',e)}}};
 
-if(cfg)data=read(cacheKey(),{businesses:[],products:[]});render();if(cfg)refresh();window.addEventListener('online',()=>refresh());window.addEventListener('offline',()=>{online=false;render()});if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(console.warn);
+if(cfg)data=read(cacheKey(),{businesses:[],products:[]});render();const linkedShop=new URLSearchParams(location.search).get('shop');function openLinkedShop(){if(buyer&&linkedShop&&businesses().some(b=>b.id===linkedShop))openBusiness(linkedShop)}if(cfg)Promise.resolve(refresh()).then(openLinkedShop);else openLinkedShop();window.addEventListener('online',()=>refresh());window.addEventListener('offline',()=>{online=false;render()});if(location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(console.warn);
 setInterval(()=>{if(!document.hidden&&!dlg.open&&buyer&&navigator.onLine)refresh()},120000);
 
 async function savePinPosition(p){if(!isAdmin())return;let b=data.businesses.find(b=>b.id===p.id);if(!b)return;try{if(cfg){if(!online)throw Error('Для сохранения нужен интернет');await api('/rest/v1/businesses?id=eq.'+encodeURIComponent(p.id),{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({x:p.x,y:p.y})});}b.x=p.x;b.y=p.y;persist();if(page==='map')view();alert('Место сохранено');}catch(e){alert(e.message||String(e));}}
